@@ -1,4 +1,4 @@
-﻿package com.shopmanagement.ipdservice.filter;
+package com.shopmanagement.ipdservice.filter;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -75,6 +75,7 @@ public class RequestIdFilter extends OncePerRequestFilter {
             currentRole.remove();
             currentUser.remove();
             currentPermissions.remove();
+            currentAuthorization.remove();
         }
     }
 
@@ -97,6 +98,17 @@ public class RequestIdFilter extends OncePerRequestFilter {
     public static List<String> getCurrentPermissions() {
         List<String> permissions = currentPermissions.get();
         return permissions == null ? List.of() : permissions;
+    }
+
+    public static String getCurrentAuthorization() {
+        return currentAuthorization.get();
+    }
+
+    private static String normalizeAuth(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 
     /** Visitor pass portal ΓÇö pass code is the credential; no tenant headers. */
